@@ -1,0 +1,4 @@
+*.o
+readmfg
+openwrt/
+output/

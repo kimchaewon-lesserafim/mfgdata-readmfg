@@ -236,7 +236,7 @@ int main (int argc, char* argv[]) {
 
     case HEX:
     {
-        int i;
+        unsigned long i;
         for(i = 0; i < length; ++i) {
             fprintf(file ? file : stdout, "%02X", buffer[i]);
         }
@@ -245,7 +245,7 @@ int main (int argc, char* argv[]) {
 
     case MAC:
     {
-        int i;
+        unsigned long i;
         for(i = 0; i < (length - 1); ++i) {
             fprintf(file ? file : stdout, "%02X%c", buffer[i], separator);
         }
@@ -255,7 +255,7 @@ int main (int argc, char* argv[]) {
 
     case PON:
     {
-        int i;
+        unsigned long i;
         // The PON_SERIAL number should always have a length of 8
         if((length != 8) && strncmp(requested_field, "PON_SERIAL", strlen("PON_SERIAL"))) {
             ERROR("This value is not a valid PON_SERIAL number");
@@ -284,7 +284,7 @@ int main (int argc, char* argv[]) {
     }
 
 end:
-    mfg_free(head);
+    mfg_free(&head);
     free(buffer);
     if(file) {
         fclose(file);
